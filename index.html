@@ -271,7 +271,7 @@ const pathOf = folderId => { const p = []; let id = folderId; while (id && folde
 const orderedDocs = []; // tree order, for prev/next document (filled by buildTree)
 const OPEN_KEY = 'drive-viewer-open';
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-let openSet = new Set(JSON.parse(store.get(OPEN_KEY) || 'null') || roots);
+let openSet = new Set(JSON.parse(store.get(OPEN_KEY) || 'null') || []); // 처음 접속: 모든 폴더 닫힘
 const saveOpen = () => store.set(OPEN_KEY, JSON.stringify([...openSet]));
 
 function buildTree() {
